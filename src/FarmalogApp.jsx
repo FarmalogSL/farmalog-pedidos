@@ -52,7 +52,7 @@ const farmaciasTrabajadas = new Set(
     .catch(e=>{
       console.error(e);
     });
-},[]);
+},[usuario]);
 
  const matches=useMemo(()=>{const q=query.trim().toLowerCase();if(q.length<2)return[];return farmacias.filter(f=>[f.nombre,f.direccion,f.localidad,f.provincia,f.cp,f.nif,f.codigoCooperativa].some(v=>String(v||"").toLowerCase().includes(q))).slice(0,30)},[query,farmacias]);
  const seleccionar=async f=>{setFarmacia({...f});setQuery(f.nombre);setCodigo(f.codigoCooperativa||"");setMensaje("");try{const r=await fetch(`/api/datos?clave=${encodeURIComponent(clave(f))}&cooperativa=${encodeURIComponent(coop)}`);if(r.ok){const d=await r.json();if(d.farmacia)setFarmacia(x=>({...x,nombre:d.farmacia.nombre||x.nombre,nif:d.farmacia.nif||x.nif,direccion:d.farmacia.direccion||x.direccion,cp:d.farmacia.cp||x.cp,localidad:d.farmacia.localidad||x.localidad,provincia:d.farmacia.provincia||x.provincia,telefono:d.farmacia.telefono||x.telefono,email:d.farmacia.email||x.email}));if(d.codigo)setCodigo(d.codigo)}}catch{}};
