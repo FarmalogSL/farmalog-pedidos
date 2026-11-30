@@ -37,18 +37,41 @@ VALUES (?,?,?,?,?,?,?)`
   &&
   request.method==="GET"
 ){
-  const resultado = await env.DB
-    .prepare(`
-      SELECT *
-      FROM pedidos
-      ORDER BY fecha DESC
-      LIMIT 100
-    `)
-    .all();
+
+  const delegado =
+    url.searchParams.get("delegado");
+
+  let resultado;
+
+  if(
+    delegado &&
+    delegado !== "ADMIN"
+  ){
+    resultado = await env.DB
+      .prepare(`
+        SELECT *
+        FROM pedidos
+        WHERE delegado = ?
+        ORDER BY fecha DESC
+        LIMIT 100
+      `)
+      .bind(delegado)
+      .all();
+  }else{
+    resultado = await env.DB
+      .prepare(`
+        SELECT *
+        FROM pedidos
+        ORDER BY fecha DESC
+        LIMIT 100
+      `)
+      .all();
+  }
 
   return json(
     resultado.results || []
   );
+}
 }
  if(
   url.pathname==="/api/listarPedidos"
