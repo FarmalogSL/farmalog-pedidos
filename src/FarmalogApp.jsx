@@ -66,7 +66,7 @@ const farmaciasTrabajadas = new Set(
   farmacia,
   cooperativa:coop,
   codigoCooperativista:codigo,
-  delegado: usuario.trim().toUpperCase(),,
+  delegado: usuario.trim().toUpperCase(),
   lineas:lineas.filter(l=>l.cn)
 };
                           
